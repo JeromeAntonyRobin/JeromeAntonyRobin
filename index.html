@@ -941,34 +941,34 @@ footer {
       <div class="pcard" data-aos="fade-up" data-aos-delay="45">
         <div class="pcard-top">
           <div class="pcard-title-row">
-            <span class="pcard-title">Mahoraga128 (Non-RISC-V CPU)</span>
+            <span class="pcard-title">Mahoraga128 (TTA-SWAR Processor)</span>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-              <a href="mahoraga128.html" class="pcard-link" style="color:var(--silver-bright);border-color:var(--border-light);background:var(--bg-secondary);">Overview &amp; Benchmarks ↗</a>
+              <a href="mahoraga128.html" class="pcard-link" style="color:var(--silver-bright);border-color:var(--border-light);background:var(--bg-secondary);">Architecture &amp; Benchmarks ↗</a>
               <a href="https://github.com/The-Silis-Foundation/mahoraga128" target="_blank" rel="noopener" class="pcard-link">GitHub ↗</a>
             </div>
           </div>
           <p class="pcard-desc">
-            A from-scratch, non-RISC-V processor family built on Transport Triggered Architecture (TTA) with mini-SIMD inside regular registers. Scales from a tiny 4.5k-LUT microcontroller to a 64-bit CPU running Linux 7.4 on real FPGA silicon—with its own LLVM/Clang compiler.
+            Parameterized, vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processor with native SWAR execution. Scales from a 32-bit embedded core (4,526 LUTs) to a 64-bit Sv39 Linux-capable CPU with an LLVM/Clang-24 backend.
           </p>
           <details class="pcard-expand">
-            <summary class="pcard-summary">Why it's different &amp; full stack</summary>
+            <summary class="pcard-summary">Architecture &amp; Software Stack</summary>
             <div class="pcard-full-desc">
-              Instead of hardcoding fixed RISC instructions, software moves data directly between pluggable functional units over a flat bus. Built as a complete vertical stack under The Silis Foundation:
+              Developed under The Silis Foundation as an experimental non-RISC-V architecture with a complete hardware and software toolchain:
               <ul>
-                <li><strong>Custom Hardware</strong>: 100% vendor-independent VHDL-2008 RTL scaling from 4,526 LUTs (102.99 MHz, 0 DSP) up to a 64-bit <code>Sv39</code> Linux core.</li>
-                <li><strong>Own Compiler &amp; OS</strong>: Native <code>llvm-mahoraga128</code> (Clang-24 + LLD) backend compiling <code>mahoraga128-linux</code> (Linux 7.4.0-rc7 + musl + BusyBox 1.36.1).</li>
-                <li><strong>Benchmarked Honestly</strong>: Compared directly against PicoRV32, NEORV32, GEMMrv32, VexRiscv, CV32A6, NaxRiscv, and Rocket-64 on Artix-7 silicon.</li>
+                <li><strong>Hardware Core</strong>: Vendor-independent VHDL-2008 RTL exposing coarse-grained functional units over a parameterized 4-bus or 8-bus transport fabric.</li>
+                <li><strong>Compiler &amp; Operating System</strong>: Native LLVM/Clang-24 and LLD backend (<code>EM_MAHORAGA 0x4D48</code>) compiling Linux <code>7.4.0-rc7</code> with static <code>musl-1.2.5</code> and <code>BusyBox 1.36.1</code>.</li>
+                <li><strong>Evaluation</strong>: Benchmarked on Xilinx Artix-7 (Nexys A7-100T) alongside PicoRV32, NEORV32, GEMMrv32, VexRiscv, CV32A6, NaxRiscv, and Rocket-64.</li>
               </ul>
             </div>
           </details>
         </div>
         <div>
           <div class="pcard-metric">
-            Custom TTA-SWAR ISA · Own LLVM/Clang-24 Backend · Linux 7.4 on FPGA
+            VHDL-2008 TTA-SWAR · Native LLVM/Clang-24 Backend · Linux 7.4 (Sv39)
           </div>
           <div class="pcard-tags">
             <span class="stag">VHDL-2008</span>
-            <span class="stag">Custom ISA</span>
+            <span class="stag">TTA</span>
             <span class="stag">LLVM</span>
             <span class="stag">Linux 7.4</span>
           </div>

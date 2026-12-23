@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Jerome Antony Robin">
-<meta name="description" content="Mahoraga128 is a from-scratch, non-RISC-V Transport Triggered Architecture (TTA) processor with native SWAR, its own LLVM/Clang-24 backend, and native Linux 7.4 support — built under The Silis Foundation.">
-<title>Mahoraga128 | Custom Non-RISC-V TTA-SWAR Processor</title>
+<meta name="description" content="Mahoraga128 is a parameterized, vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processor with native SWAR, an LLVM/Clang-24 backend, and a Linux 7.4 port, developed under The Silis Foundation.">
+<title>Mahoraga128 | TTA-SWAR Processor Architecture</title>
 <link rel="canonical" href="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html">
 
 <!-- OpenGraph -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="Mahoraga128 | Custom Non-RISC-V TTA-SWAR Processor">
-<meta property="og:description" content="A custom vendor-independent VHDL-2008 TTA processor with its own LLVM/Clang compiler and native Linux 7.4 port, compared honestly against PicoRV32, NEORV32, VexRiscv, CV32A6, NaxRiscv, and Rocket-64.">
+<meta property="og:title" content="Mahoraga128 | TTA-SWAR Processor Architecture">
+<meta property="og:description" content="Parameterized VHDL-2008 Transport Triggered Architecture processor with native SWAR, LLVM/Clang-24 backend, and Linux 7.4 port. Evaluated on Artix-7 alongside PicoRV32, NEORV32, VexRiscv, CV32A6, NaxRiscv, and Rocket-64.">
 <meta property="og:url" content="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html">
 
 <!-- Structured Semantic Data -->
@@ -366,10 +366,10 @@ footer a:hover { color: var(--silver-bright); }
     <span>mahoraga128</span>
   </a>
   <ul class="nav-links">
-    <li><a href="#why">Why Non-RV</a></li>
+    <li><a href="#overview">Architecture</a></li>
     <li><a href="#stack">Ecosystem</a></li>
-    <li><a href="#benchmarks">Comparisons</a></li>
-    <li><a href="#linux">Linux Proof</a></li>
+    <li><a href="#benchmarks">Benchmarks</a></li>
+    <li><a href="#linux">Linux 7.4</a></li>
     <li><a href="index.html">← Portfolio</a></li>
   </ul>
 </nav>
@@ -380,16 +380,16 @@ footer a:hover { color: var(--silver-bright); }
   </div>
 
   <div class="hero-badge-row">
-    <span class="badge green">Non-RISC-V Custom ISA</span>
+    <span class="badge green">TTA-SWAR Architecture</span>
     <span class="badge cyan">Vendor-Independent VHDL-2008</span>
     <span class="badge gold">Linux 7.4.0-rc7 + BusyBox 1.36.1</span>
     <span class="badge">Apache-2.0</span>
   </div>
 
   <h1>Mahoraga128</h1>
-  <p class="hero-sub">A custom processor family that skips fixed RISC decoding — with its own compiler and Linux port.</p>
+  <p class="hero-sub">Scalable Transport Triggered Architecture processor with native SWAR, LLVM/Clang-24 backend, and Linux 7.4 port.</p>
   <p class="hero-desc">
-    Most open-source CPU projects today are yet another RISC-V implementation. Mahoraga128 takes a different route: it is a <strong>Transport Triggered Architecture (TTA)</strong> processor with built-in <strong>SWAR</strong> (mini-SIMD inside normal registers). Instead of telling a decoder what instruction to run, software moves data directly between functional units over a flat bus. The exact same codebase scales from a tiny <strong>4.5k-LUT microcontroller</strong> to a <strong>64-bit Linux CPU</strong> running on real Artix-7 FPGA silicon.
+    Mahoraga128 is a vendor-independent VHDL-2008 processor family implementing a <strong>Transport Triggered Architecture (TTA)</strong> with native <strong>SWAR (SIMD Within A Register)</strong> execution. Rather than encoding operations through a conventional RISC decoder, software schedules explicit data transfers between coarse-grained functional units over a parameterized transport bus. The same RTL scales from a 32-bit embedded microcontroller (<strong>4,526 LUTs</strong>) to a 64-bit <strong>Sv39 Linux-capable processor</strong> verified on Xilinx Artix-7 FPGA hardware.
   </p>
 
   <div class="hero-cta">
@@ -421,41 +421,41 @@ footer a:hover { color: var(--silver-bright); }
 
 <div class="container">
 
-  <!-- WHY NON-RISC-V -->
-  <section id="why" data-aos="fade-up">
-    <div class="slabel">The Core Idea</div>
-    <h2 class="section-title">Why build a non-RISC-V CPU?</h2>
+  <!-- ARCHITECTURE OVERVIEW -->
+  <section id="overview" data-aos="fade-up">
+    <div class="slabel">Design Principles</div>
+    <h2 class="section-title">Architectural Summary</h2>
     <p class="section-lead">
-      A normal CPU decodes instructions like <code>ADD r1, r2, r3</code> and hides the wiring underneath. Mahoraga turns that inside out so hardware stays modular and researchers can plug in or prune units without redesigning an ISA.
+      Developed to investigate explicit-dataflow execution alongside conventional RISC architectures, Mahoraga128 exposes functional unit scheduling directly to the compiler and keeps optional subsystems strictly gated by VHDL generics.
     </p>
     <div class="grid-3">
       <div class="card">
-        <h3>1. Move data, not opcodes</h3>
+        <h3>Transport-Triggered Execution</h3>
         <p>
-          In a <strong>Transport Triggered Architecture (TTA)</strong>, there is only one instruction: move a value from source to destination (<code>src -&gt; dst</code>). Dropping data into a unit's trigger port fires the operation. You can add custom functional units or drop unused ones in generics without fighting fixed opcode encodings.
+          The instruction model consists of guarded data moves (<code>src -&gt; dst</code>) over a flat transport fabric. Writing to a functional unit's trigger port initiates execution. This decouples hardware module composition from fixed opcode encoding.
         </p>
       </div>
       <div class="card">
-        <h3>2. Mini-SIMD inside normal registers</h3>
+        <h3>Native SWAR Execution</h3>
         <p>
-          With native <strong>SWAR (SIMD Within A Register)</strong>, a single 32-bit or 64-bit register handles multiple 8-bit or 16-bit lanes in parallel—great for pixel blending, bit-manipulation, crypto, and DSP without adding a huge vector engine.
+          Arithmetic, saturation, comparison, and bit-permutation units operate on 32-bit/64-bit scalars as well as packed 8-bit and 16-bit sub-word lanes inside general-purpose registers, supporting DSP, imaging, and bit-manipulation workloads without a separate vector unit.
         </p>
       </div>
       <div class="card">
-        <h3>3. One codebase, MCU to Linux</h3>
+        <h3>Parameterized Feature Gating</h3>
         <p>
-          Optional features—privilege rings, MMU (<code>Sv32</code>/<code>Sv39</code>), caches, atomics, branch prediction, and Split/Merge SMT—all default to <code>false</code>. You pay <strong>0 extra LUTs</strong> on small embedded builds, and turn them on when you want Linux.
+          Optional subsystems—privilege modes, <code>Sv32</code>/<code>Sv39</code> MMU, caches, <code>LR</code>/<code>SC</code> atomics, branch prediction, and Split/Merge SMT—default to <code>false</code>, incurring zero LUT overhead on minimal embedded configurations.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- ARCHITECTURE OVERVIEW -->
+  <!-- DATAPATH DIAGRAM -->
   <section id="arch" data-aos="fade-up">
-    <div class="slabel">Architecture</div>
-    <h2 class="section-title">Simple Datapath, Strict Boundaries</h2>
+    <div class="slabel">Datapath</div>
+    <h2 class="section-title">Core Organization &amp; Memory Boundary</h2>
     <p class="section-lead">
-      100% vendor-independent VHDL-2008—zero Xilinx, Altera, Gowin, or ASIC primitives inside the core. Memory stays strictly outside the core boundary behind clean request/response buses.
+      The RTL contains no vendor-specific FPGA or ASIC primitives. Instruction and data memories reside outside the core boundary behind explicit request/response interfaces with backpressure support.
     </p>
     <div class="arch-box">
 <pre>  <span class="dim">External IMEM</span>  ◄──►  [ Bundle Fetch &amp; Decode (64-bit / 128-bit) ]
@@ -479,10 +479,10 @@ footer a:hover { color: var(--silver-bright); }
 
   <!-- ECOSYSTEM -->
   <section id="stack" data-aos="fade-up">
-    <div class="slabel">Full Vertical Stack</div>
-    <h2 class="section-title">Not just RTL — a working ecosystem</h2>
+    <div class="slabel">Software &amp; Hardware Stack</div>
+    <h2 class="section-title">Ecosystem Repositories</h2>
     <p class="section-lead">
-      A new ISA is only interesting if you can actually compile C code and boot real software on it. Mahoraga128 spans four public repositories under The Silis Foundation.
+      The architecture is supported across four repositories under The Silis Foundation, spanning RTL, compiler infrastructure, operating system support, and OpenASIP co-design tooling.
     </p>
     <div class="grid-2">
       <div class="card">
@@ -514,10 +514,10 @@ footer a:hover { color: var(--silver-bright); }
 
   <!-- BENCHMARKS & COMPARISONS -->
   <section id="benchmarks" data-aos="fade-up">
-    <div class="slabel">Measured Numbers</div>
-    <h2 class="section-title">How does it compare to other processors?</h2>
+    <div class="slabel">Evaluation</div>
+    <h2 class="section-title">Reference Baseline Comparisons</h2>
     <p class="section-lead">
-      Every figure below comes straight from tool runs in the repository (Vivado 2024.1/2024.2 on Artix-7 <code>xc7a100tcsg324-1</code>, GHDL, Verilator, and live <strong>Nexys A7-100T</strong> silicon)—including the areas where established RISC-V cores still win.
+      Measured data from Vivado 2024.1/2024.2 (<code>xc7a100tcsg324-1</code>), GHDL, Verilator, and Nexys A7-100T hardware captures. All reference RISC-V baselines are evaluated under their standard configurations to document trade-offs across area, frequency, and workload latency.
     </p>
 
     <!-- 1. Scaling Profiles -->
@@ -715,10 +715,10 @@ footer a:hover { color: var(--silver-bright); }
     </div>
 
     <div class="callout honest">
-      <h4>Honest Engineering Takeaway</h4>
+      <h4>Summary of Trade-offs</h4>
       <ul>
-        <li><strong>Where Mahoraga wins:</strong> On bit-manipulation and SWAR pixel blending, <code>Mahoraga v0.5</code> beats <strong>CV32A6 on all 9 workloads</strong> and even beats the 2-wide out-of-order <strong>NaxRiscv</strong> in wall-clock latency (<strong>3.71× faster</strong> on <code>bitmanip_wire</code>, <strong>1.42× faster</strong> on <code>swar_pixel_blend</code>). In RV32I software emulation, the cached direct-threaded build hits <strong>CPI<sub>emu</sub> = 16.21</strong>—faster per guest instruction than NaxRiscv OoO (36.56), CV32A6 (57.91), and VexRiscv (68.26).</li>
-        <li><strong>Where RISC-V wins today:</strong> For plain generic scalar C, <code>VexRiscv GenFull</code> is <strong>4.19× smaller</strong> and <strong>2.2×–2.9× faster</strong> (and already includes MMU + caches), while <code>NaxRiscv</code> OoO leads raw scalar throughput.</li>
+        <li><strong>Domain-Specific Primitives &amp; Emulation:</strong> On bit-manipulation and SWAR pixel blending, <code>Mahoraga v0.5</code> outperforms <code>CV32A6</code> across all 9 workloads and achieves lower wall-clock latency than 2-wide out-of-order <code>NaxRiscv</code> on <code>bitmanip_wire</code> (<strong>3.71×</strong>) and <code>swar_pixel_blend</code> (<strong>1.42×</strong>). In RV32I software emulation, the cached direct-threaded implementation records <strong>CPI<sub>emu</sub> = 16.21</strong>, compared to 36.56 (<code>NaxRiscv</code>), 57.91 (<code>CV32A6</code>), and 68.26 (<code>VexRiscv</code>).</li>
+        <li><strong>General-Purpose Scalar Efficiency:</strong> On scalar C workloads, <code>VexRiscv GenFull</code> is <strong>4.19× smaller</strong> and <strong>2.2×–2.9× faster</strong> while including an MMU and L1 caches; <code>NaxRiscv</code> leads overall scalar throughput.</li>
       </ul>
     </div>
 
@@ -799,10 +799,10 @@ footer a:hover { color: var(--silver-bright); }
 
   <!-- LINUX BOOT PROOF -->
   <section id="linux" data-aos="fade-up">
-    <div class="slabel">End-to-End Proof</div>
-    <h2 class="section-title">Real Linux 7.4.0-rc7 + BusyBox 1.36.1</h2>
+    <div class="slabel">System Bring-Up</div>
+    <h2 class="section-title">Linux 7.4.0-rc7 &amp; BusyBox 1.36.1</h2>
     <p class="section-lead">
-      Mahoraga64 boots an LLVM-compiled Linux <code>7.4.0-rc7</code> kernel with full <code>Sv39</code> virtual memory and static <code>musl-1.2.5</code> + <code>BusyBox 1.36.1</code> userspace—verified both in the <code>mahoraga64_fast_sim</code> simulator (8-command gate + clean <code>poweroff</code>/<code>reboot</code>) and on real Nexys A7-100T DDR2 silicon.
+      Mahoraga64 executes an LLVM-compiled Linux <code>7.4.0-rc7</code> kernel with <code>Sv39</code> virtual memory and static <code>musl-1.2.5</code> + <code>BusyBox 1.36.1</code> userspace, verified in <code>mahoraga64_fast_sim</code> (8-command shell gate with <code>poweroff</code>/<code>reboot</code>) and booted on Nexys A7-100T DDR2 hardware.
     </p>
 
     <details class="term-details" open>
@@ -848,26 +848,26 @@ mahoraga: System halt
 
   <!-- STATUS & ROADMAP -->
   <section id="status" data-aos="fade-up">
-    <div class="slabel">What's Done vs. Next</div>
-    <h2 class="section-title">Current Status</h2>
+    <div class="slabel">Implementation Status</div>
+    <h2 class="section-title">Verified Milestones &amp; Active Work</h2>
     <div class="grid-2">
       <div class="card">
-        <h3 style="color:var(--accent-green-dim);">Working Today</h3>
+        <h3 style="color:var(--accent-green-dim);">Completed</h3>
         <ul style="padding-left:18px;font-size:13.5px;color:var(--text-muted);line-height:1.75;margin-top:8px;">
-          <li>100% vendor-independent VHDL-2008 core &amp; SoC wrappers</li>
-          <li>Native LLVM/Clang-24 + LLD backend (<code>EM_MAHORAGA 0x4D48</code>)</li>
-          <li>Hazard-free multi-move TTA packetization across 8 archfiles (8/8 GHDL PASS)</li>
-          <li>Linux <code>7.4.0-rc7</code> + BusyBox <code>1.36.1</code> booted on real Nexys A7-100T DDR2 silicon</li>
-          <li>1:1 GHDL ↔ fast-sim lockstep verification</li>
+          <li>Vendor-independent VHDL-2008 core and SoC wrappers</li>
+          <li>Native LLVM/Clang-24 and LLD backend (<code>EM_MAHORAGA 0x4D48</code>)</li>
+          <li>Hazard-free multi-move TTA packetization across 8 architecture profiles (8/8 GHDL PASS)</li>
+          <li>Linux <code>7.4.0-rc7</code> and BusyBox <code>1.36.1</code> booted on Nexys A7-100T DDR2 hardware</li>
+          <li>1:1 GHDL to fast-simulator lockstep verification</li>
         </ul>
       </div>
       <div class="card">
-        <h3 style="color:var(--accent-gold);">In Progress</h3>
+        <h3 style="color:var(--accent-gold);">Active Development</h3>
         <ul style="padding-left:18px;font-size:13.5px;color:var(--text-muted);line-height:1.75;margin-top:8px;">
-          <li>Interactive UART RX &amp; live <code>render3d_ascii</code> / <code>swar_bench</code> silicon captures on <code>Maho64-4B</code></li>
-          <li>Finishing 32-bit <code>ILP32</code> (<code>mahoraga32</code>) optimization levels (<code>-O1..-O3</code>)</li>
+          <li>Interactive UART RX and on-board <code>render3d_ascii</code> / <code>swar_bench</code> captures on <code>Maho64-4B</code></li>
+          <li>32-bit <code>ILP32</code> (<code>mahoraga32</code>) optimization tiers (<code>-O1..-O3</code>)</li>
           <li>Split/Merge SMT parallel Linux scheduling</li>
-          <li>Expanding the 128 MiB userspace stack (<code>Lua</code>, <code>tcc</code>, <code>htop</code>, SD-card rootfs)</li>
+          <li>Extended 128 MiB userspace environment (<code>Lua</code>, <code>tcc</code>, <code>htop</code>, SD-card rootfs)</li>
         </ul>
       </div>
     </div>
