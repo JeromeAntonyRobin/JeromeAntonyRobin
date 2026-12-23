@@ -4,37 +4,105 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Jerome Antony Robin">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="description" content="Mahoraga128 is a non-RISC-V family of parameterized, vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processors with native SWAR, an LLVM/Clang-24 backend, and native Linux capabilities.">
+<meta name="keywords" content="Mahoraga128, Mahoraga64, non-RISC-V processor, Transport Triggered Architecture, TTA processor, SWAR, custom ISA, open-source CPU, VHDL-2008, LLVM backend, Clang-24, EM_MAHORAGA, Linux 7.4, Sv39 MMU, musl, BusyBox, FPGA processor, Artix-7, Nexys A7-100T, OpenASIP, The Silis Foundation, Jerome Antony Robin">
 <title>Mahoraga128 | Non-RISC-V TTA-SWAR Processor Family</title>
 <link rel="canonical" href="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html">
 
 <!-- OpenGraph -->
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Jerome Antony Robin | The Silis Foundation">
 <meta property="og:title" content="Mahoraga128 | Non-RISC-V TTA-SWAR Processor Family">
 <meta property="og:description" content="Non-RISC-V family of VHDL-2008 Transport Triggered Architecture processors with native SWAR, LLVM/Clang-24 backend, and native Linux 7.4 capabilities.">
 <meta property="og:url" content="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html">
+<meta property="og:image" content="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/assets/MahoragaBanner.png">
+<meta property="og:image:alt" content="Mahoraga128 TTA-SWAR Processor Architecture Banner">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mahoraga128 | Non-RISC-V TTA-SWAR Processor Family">
+<meta name="twitter:description" content="Non-RISC-V family of VHDL-2008 Transport Triggered Architecture processors with native SWAR, LLVM/Clang-24 backend, and native Linux 7.4 capabilities.">
+<meta name="twitter:image" content="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/assets/MahoragaBanner.png">
+<meta name="twitter:image:alt" content="Mahoraga128 TTA-SWAR Processor Architecture Banner">
 
 <!-- Structured Semantic Data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Mahoraga128",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux / Bare-metal / FPGA",
-  "description": "Non-RISC-V family of vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processors with native SWAR, an LLVM/Clang-24 backend (EM_MAHORAGA 0x4D48), and native Linux 7.4.0-rc7 + BusyBox 1.36.1 capabilities.",
-  "author": {
-    "@type": "Person",
-    "name": "Jerome Antony Robin",
-    "jobTitle": "Lead Developer",
-    "url": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/"
-  },
-  "creator": {
-    "@type": "ResearchOrganization",
-    "name": "The Silis Foundation",
-    "url": "https://github.com/The-Silis-Foundation"
-  },
-  "url": "https://github.com/The-Silis-Foundation/mahoraga128"
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://github.com/The-Silis-Foundation/mahoraga128",
+      "name": "Mahoraga128",
+      "alternateName": ["Mahoraga64", "Mahoraga TTA-SWAR"],
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux / Bare-metal / FPGA",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "downloadUrl": "https://github.com/The-Silis-Foundation/mahoraga128",
+      "image": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/assets/MahoragaBanner.png",
+      "keywords": "non-RISC-V, Transport Triggered Architecture, TTA, SWAR, VHDL-2008, LLVM, Linux 7.4, Sv39, FPGA, Artix-7",
+      "description": "Non-RISC-V family of vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processors with native SWAR, an LLVM/Clang-24 backend (EM_MAHORAGA 0x4D48), and native Linux 7.4.0-rc7 + BusyBox 1.36.1 capabilities.",
+      "author": {
+        "@type": "Person",
+        "name": "Jerome Antony Robin",
+        "jobTitle": "Lead Developer",
+        "url": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/"
+      },
+      "creator": {
+        "@type": "ResearchOrganization",
+        "name": "The Silis Foundation",
+        "url": "https://github.com/The-Silis-Foundation"
+      },
+      "url": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html",
+      "sameAs": [
+        "https://github.com/The-Silis-Foundation/mahoraga128",
+        "https://github.com/The-Silis-Foundation/llvm-mahoraga128",
+        "https://github.com/The-Silis-Foundation/mahoraga128-linux",
+        "https://github.com/The-Silis-Foundation/mahoraga128-openasip"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Mahoraga128: Non-RISC-V TTA-SWAR Processor Family",
+      "description": "Architecture overview, ecosystem repositories, Vivado Artix-7 synthesis metrics, reference baseline comparisons against RISC-V cores, and Linux 7.4 bring-up for the Mahoraga128 processor family.",
+      "image": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/assets/MahoragaBanner.png",
+      "mainEntityOfPage": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html",
+      "about": {
+        "@id": "https://github.com/The-Silis-Foundation/mahoraga128"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jerome Antony Robin",
+        "url": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/"
+      },
+      "publisher": {
+        "@type": "ResearchOrganization",
+        "name": "The Silis Foundation",
+        "url": "https://github.com/The-Silis-Foundation"
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mahoraga128",
+          "item": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html"
+        }
+      ]
+    }
+  ]
 }
 </script>
 

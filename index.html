@@ -6,7 +6,7 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="description" content="Jerome Antony Robin - Open Source Silicon &amp; Digital Design Researcher. Custom hardware accelerators, RTL-to-GDSII tools, and low-level Linux systems.">
-<meta name="keywords" content="FPGA (Xilinx PolarFire Gowin Lattice), ASIC, RTL to GDSII, Hardware Acceleration, Linux Drivers, Embedded Linux, Baremetal, RISC-V, Silis, Jerome Antony Robin">
+<meta name="keywords" content="FPGA (Xilinx PolarFire Gowin Lattice), ASIC, RTL to GDSII, Hardware Acceleration, Linux Drivers, Embedded Linux, Baremetal, RISC-V, Mahoraga128, Transport Triggered Architecture, TTA, SWAR, Custom ISA, LLVM Backend, Silis, Jerome Antony Robin">
 <title>Jerome Antony Robin | Open Source Silicon &amp; Digital Design Researcher</title>
 <link rel="canonical" href="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/">
 
@@ -42,7 +42,7 @@
         },
         "description": "The Silis Foundation is an independent open-hardware research collective founded by Jerome Antony Robin, building native silicon design environments and open digital architectures. The foundation develops Silis, an end-to-end ASIC design IDE and studio that takes chips from HDL specification down to physical GDSII layout, alongside research into custom RISC-V compute engines and domain-specific hardware accelerators."
       },
-      "description": "Lead Developer at The Silis Foundation, building Silis (RTL-to-GDSII ASIC design IDE), GEMMrv32 RISC-V coprocessors, and FPGA hardware accelerators.",
+      "description": "Lead Developer at The Silis Foundation, building Silis (RTL-to-GDSII ASIC design IDE), Mahoraga128 (non-RISC-V TTA-SWAR processor family), GEMMrv32 RISC-V coprocessors, and FPGA hardware accelerators.",
       "url": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/",
       "sameAs": [
         "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/silis.html",
@@ -116,13 +116,22 @@
       "@type": "SoftwareApplication",
       "@id": "https://github.com/The-Silis-Foundation/mahoraga128",
       "name": "Mahoraga128",
+      "alternateName": ["Mahoraga64", "Mahoraga TTA-SWAR"],
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux / Bare-metal / FPGA",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "image": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/assets/MahoragaBanner.png",
       "description": "Non-RISC-V family of parameterized, vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processors with native SWAR execution, an LLVM/Clang-24 backend, and native Linux capabilities.",
       "author": {
         "@id": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/#person"
       },
-      "url": "https://github.com/The-Silis-Foundation/mahoraga128"
+      "url": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html",
+      "sameAs": [
+        "https://github.com/The-Silis-Foundation/mahoraga128",
+        "https://github.com/The-Silis-Foundation/llvm-mahoraga128",
+        "https://github.com/The-Silis-Foundation/mahoraga128-linux",
+        "https://github.com/The-Silis-Foundation/mahoraga128-openasip"
+      ]
     },
     {
       "@type": "SoftwareApplication",
