@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Jerome Antony Robin">
+<meta name="description" content="Mahoraga128 is a from-scratch, non-RISC-V Transport Triggered Architecture (TTA) processor with native SWAR, its own LLVM/Clang-24 backend, and native Linux 7.4 support — built under The Silis Foundation.">
+<title>Mahoraga128 | Custom Non-RISC-V TTA-SWAR Processor</title>
+<link rel="canonical" href="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html">
+
+<!-- OpenGraph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mahoraga128 | Custom Non-RISC-V TTA-SWAR Processor">
+<meta property="og:description" content="A custom vendor-independent VHDL-2008 TTA processor with its own LLVM/Clang compiler and native Linux 7.4 port, compared honestly against PicoRV32, NEORV32, VexRiscv, CV32A6, NaxRiscv, and Rocket-64.">
+<meta property="og:url" content="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html">
+
+<!-- Structured Semantic Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mahoraga128",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux / Bare-metal / FPGA",
+  "description": "Vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processor family with native SWAR, its own LLVM/Clang-24 backend (EM_MAHORAGA 0x4D48), and native Linux 7.4.0-rc7 + BusyBox 1.36.1 port.",
+  "author": {
+    "@type": "Person",
+    "name": "Jerome Antony Robin",
+    "jobTitle": "Lead Developer",
+    "url": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/"
+  },
+  "creator": {
+    "@type": "ResearchOrganization",
+    "name": "The Silis Foundation",
+    "url": "https://github.com/The-Silis-Foundation"
+  },
+  "url": "https://github.com/The-Silis-Foundation/mahoraga128"
+}
+</script>
+
+<!-- Fonts & Libraries -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #090a0c;
+  --bg-secondary: #0f1115;
+  --bg-card: #14171d;
+  --bg-card-hover: #1a1e26;
+  --border-dim: #21252d;
+  --border-light: #2e3440;
+  --border-active: #4c566a;
+
+  --silver-bright: #eceff4;
+  --silver-med: #d8dee9;
+  --text-muted: #8892b0;
+  --text-dim: #5c6370;
+
+  --accent-wire: #717d91;
+  --accent-cyan-dim: #88c0d0;
+  --accent-green-dim: #a3be8c;
+  --accent-orange: #d08770;
+  --accent-gold: #ebcb8b;
+
+  --ff: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fm: 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+  --nav-h: 70px;
+  --r: 8px;
+}
+
+html { scroll-behavior: smooth; background: var(--bg-primary); }
+body {
+  background: var(--bg-primary);
+  color: var(--silver-med);
+  font-family: var(--ff);
+  overflow-x: hidden;
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+::selection { background: var(--border-active); color: #fff; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-active); }
+
+/* Navigation */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 50px;
+  background: rgba(9, 10, 12, 0.85); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-dim);
+}
+.brand {
+  font-family: var(--fm); font-size: 15px; font-weight: 700; color: var(--silver-bright);
+  text-decoration: none; display: flex; align-items: center; gap: 10px;
+}
+.brand img { width: 26px; height: 26px; border-radius: 6px; }
+.nav-links { display: flex; gap: 8px; list-style: none; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--text-muted); text-decoration: none; font-size: 13px; font-family: var(--fm);
+  padding: 6px 12px; border-radius: var(--r); transition: all .2s; border: 1px solid transparent;
+}
+.nav-links a:hover {
+  color: var(--silver-bright); background: var(--bg-secondary); border-color: var(--border-dim);
+}
+
+/* Layout */
+.hero {
+  padding: calc(var(--nav-h) + 44px) 40px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+section {
+  margin-bottom: 72px;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+/* Banner */
+.banner-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-secondary);
+  margin-bottom: 28px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+.banner-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Hero Badges & Text */
+.hero-badge-row {
+  display: flex; gap: 8px; align-items: center; margin-bottom: 18px; flex-wrap: wrap;
+}
+.badge {
+  font-family: var(--fm); font-size: 11px; padding: 4px 10px; border-radius: 4px;
+  border: 1px solid var(--border-light); background: var(--bg-secondary); color: var(--text-muted);
+}
+.badge.green {
+  color: var(--accent-green-dim); border-color: rgba(163, 190, 140, 0.35); background: rgba(163, 190, 140, 0.08);
+}
+.badge.cyan {
+  color: var(--accent-cyan-dim); border-color: rgba(136, 192, 208, 0.35); background: rgba(136, 192, 208, 0.08);
+}
+.badge.gold {
+  color: var(--accent-gold); border-color: rgba(235, 203, 139, 0.35); background: rgba(235, 203, 139, 0.08);
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 50px); font-weight: 800; color: var(--silver-bright);
+  letter-spacing: -1px; line-height: 1.1; margin-bottom: 10px;
+}
+.hero-sub {
+  font-size: 17px; color: var(--accent-cyan-dim); font-family: var(--fm); margin-bottom: 20px;
+}
+.hero-desc {
+  font-size: 16px; color: var(--silver-med); max-width: 820px; line-height: 1.75; margin-bottom: 28px;
+}
+.hero-cta {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+  font-size: 13px; font-weight: 600; font-family: var(--fm); border-radius: var(--r);
+  text-decoration: none; border: 1px solid transparent; transition: all .2s;
+}
+.bp { background: var(--silver-bright); color: var(--bg-primary); border-color: var(--silver-bright); }
+.bp:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(255,255,255,0.1); }
+.bo { background: var(--bg-card); color: var(--silver-med); border-color: var(--border-light); }
+.bo:hover { background: var(--bg-card-hover); border-color: var(--border-active); color: var(--silver-bright); transform: translateY(-2px); }
+
+/* Headings */
+.slabel {
+  font-family: var(--fm); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent-cyan-dim); margin-bottom: 8px;
+}
+.section-title {
+  font-size: 26px; font-weight: 700; color: var(--silver-bright); margin-bottom: 10px;
+  letter-spacing: -0.4px;
+}
+.section-lead {
+  color: var(--text-muted); font-size: 15px; max-width: 780px; margin-bottom: 24px; line-height: 1.7;
+}
+
+/* Cards & Grids */
+.grid-3 {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.grid-2 {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+.card {
+  background: var(--bg-card); border: 1px solid var(--border-dim); border-radius: var(--r);
+  padding: 22px; transition: border-color .2s, background .2s;
+}
+.card:hover {
+  border-color: var(--border-light); background: var(--bg-card-hover);
+}
+.card h3 {
+  font-size: 16px; font-weight: 700; color: var(--silver-bright); margin-bottom: 8px;
+}
+.card p {
+  font-size: 14px; color: var(--text-muted); line-height: 1.65;
+}
+.card-link {
+  display: inline-block; margin-top: 12px; font-family: var(--fm); font-size: 12px;
+  color: var(--accent-cyan-dim); text-decoration: none;
+}
+.card-link:hover { text-decoration: underline; }
+.card-meta {
+  font-family: var(--fm); font-size: 11px; color: var(--accent-green-dim); margin-bottom: 6px;
+}
+
+/* Stat strip */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px;
+}
+.stat-box {
+  background: var(--bg-secondary); border: 1px solid var(--border-dim); border-radius: var(--r);
+  padding: 16px 18px;
+}
+.stat-val {
+  font-family: var(--fm); font-size: 20px; font-weight: 700; color: var(--silver-bright);
+  margin-bottom: 4px;
+}
+.stat-lbl {
+  font-size: 12px; color: var(--text-muted); line-height: 1.4;
+}
+
+/* Architecture diagram */
+.arch-box {
+  background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: var(--r);
+  padding: 24px; overflow-x: auto;
+}
+.arch-box pre {
+  font-family: var(--fm); font-size: 12px; line-height: 1.5; color: var(--silver-med);
+  margin: 0; white-space: pre;
+}
+.arch-box .hl { color: var(--accent-cyan-dim); font-weight: 600; }
+.arch-box .gr { color: var(--accent-green-dim); }
+.arch-box .gd { color: var(--accent-gold); }
+
+/* Tables */
+.table-wrap {
+  width: 100%; overflow-x: auto; border: 1px solid var(--border-dim);
+  border-radius: var(--r); background: var(--bg-card); margin-bottom: 14px;
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;
+}
+thead th {
+  background: var(--bg-secondary); color: var(--silver-bright); font-family: var(--fm);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px;
+  padding: 12px 14px; border-bottom: 1px solid var(--border-light); white-space: nowrap;
+}
+tbody td {
+  padding: 10px 14px; border-bottom: 1px solid var(--border-dim); color: var(--silver-med);
+  font-family: var(--fm); font-size: 12px; white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr.highlight-row {
+  background: rgba(136, 192, 208, 0.06);
+}
+tbody tr.highlight-row td:first-child {
+  color: var(--accent-cyan-dim); font-weight: 700;
+}
+tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+td.win { color: var(--accent-green-dim); font-weight: 700; }
+td.muted { color: var(--text-dim); }
+.table-note {
+  font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px;
+}
+.table-note code, p code, li code {
+  font-family: var(--fm); font-size: 0.9em; color: var(--silver-bright);
+  background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 3px;
+}
+
+/* Callout */
+.callout {
+  background: var(--bg-secondary); border-left: 3px solid var(--accent-cyan-dim);
+  border-top: 1px solid var(--border-dim); border-right: 1px solid var(--border-dim);
+  border-bottom: 1px solid var(--border-dim); border-radius: 0 var(--r) var(--r) 0;
+  padding: 18px 22px; margin-top: 16px; margin-bottom: 16px;
+}
+.callout.honest { border-left-color: var(--accent-gold); }
+.callout h4 {
+  font-size: 14px; font-weight: 700; color: var(--silver-bright); margin-bottom: 6px;
+}
+.callout p, .callout li {
+  font-size: 13.5px; color: var(--text-muted); line-height: 1.65;
+}
+.callout ul { padding-left: 18px; margin-top: 6px; }
+.callout li { margin-bottom: 4px; }
+
+/* Terminal */
+.terminal {
+  background: #060709; border: 1px solid var(--border-light); border-radius: var(--r);
+  overflow: hidden;
+}
+.terminal-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 14px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-dim);
+  font-family: var(--fm); font-size: 11px; color: var(--text-muted);
+}
+.terminal pre {
+  padding: 18px; overflow-x: auto; font-family: var(--fm); font-size: 11.5px;
+  line-height: 1.45; color: #c8d3e0; margin: 0;
+}
+.terminal .prompt { color: var(--accent-green-dim); font-weight: 600; }
+.terminal .cmd { color: var(--silver-bright); }
+.terminal .dim { color: var(--text-dim); }
+
+details.term-details {
+  background: var(--bg-card); border: 1px solid var(--border-dim); border-radius: var(--r);
+  padding: 14px 18px;
+}
+details.term-details summary {
+  cursor: pointer; font-family: var(--fm); font-size: 13px; font-weight: 600;
+  color: var(--silver-bright); list-style: none;
+}
+details.term-details summary::before { content: "▸ "; color: var(--accent-cyan-dim); }
+details.term-details[open] summary::before { content: "▾ "; }
+details.term-details[open] .terminal { margin-top: 14px; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border-dim); padding: 36px 40px; text-align: center;
+  color: var(--text-dim); font-size: 13px; font-family: var(--fm);
+}
+footer a { color: var(--text-muted); text-decoration: none; }
+footer a:hover { color: var(--silver-bright); }
+
+/* Responsive */
+@media (max-width: 860px) {
+  nav { padding: 0 20px; }
+  .hero, .container { padding-left: 20px; padding-right: 20px; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">
+    <img src="assets/silisfoundationicon.jpeg" alt="The Silis Foundation">
+    <span>mahoraga128</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Non-RV</a></li>
+    <li><a href="#stack">Ecosystem</a></li>
+    <li><a href="#benchmarks">Comparisons</a></li>
+    <li><a href="#linux">Linux Proof</a></li>
+    <li><a href="index.html">← Portfolio</a></li>
+  </ul>
+</nav>
+
+<div class="hero" data-aos="fade-up">
+  <div class="banner-wrap">
+    <img src="assets/MahoragaBanner.png" alt="Mahoraga128 TTA-SWAR Processor Banner">
+  </div>
+
+  <div class="hero-badge-row">
+    <span class="badge green">Non-RISC-V Custom ISA</span>
+    <span class="badge cyan">Vendor-Independent VHDL-2008</span>
+    <span class="badge gold">Linux 7.4.0-rc7 + BusyBox 1.36.1</span>
+    <span class="badge">Apache-2.0</span>
+  </div>
+
+  <h1>Mahoraga128</h1>
+  <p class="hero-sub">A custom processor family that skips fixed RISC decoding — with its own compiler and Linux port.</p>
+  <p class="hero-desc">
+    Most open-source CPU projects today are yet another RISC-V implementation. Mahoraga128 takes a different route: it is a <strong>Transport Triggered Architecture (TTA)</strong> processor with built-in <strong>SWAR</strong> (mini-SIMD inside normal registers). Instead of telling a decoder what instruction to run, software moves data directly between functional units over a flat bus. The exact same codebase scales from a tiny <strong>4.5k-LUT microcontroller</strong> to a <strong>64-bit Linux CPU</strong> running on real Artix-7 FPGA silicon.
+  </p>
+
+  <div class="hero-cta">
+    <a href="https://github.com/The-Silis-Foundation/mahoraga128" target="_blank" rel="noopener" class="btn bp">RTL &amp; Docs Repo ↗</a>
+    <a href="https://github.com/The-Silis-Foundation/llvm-mahoraga128" target="_blank" rel="noopener" class="btn bo">LLVM / Clang-24 Backend ↗</a>
+    <a href="https://github.com/The-Silis-Foundation/mahoraga128-linux" target="_blank" rel="noopener" class="btn bo">Linux 7.4 Port ↗</a>
+    <a href="https://github.com/The-Silis-Foundation/mahoraga128-openasip" target="_blank" rel="noopener" class="btn bo">OpenASIP Bridge ↗</a>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-box">
+      <div class="stat-val">4.5k → 16.8k</div>
+      <div class="stat-lbl">LUTs from 32-bit MCU to 64-bit Sv39 CPU (Vivado OOC)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">102.99 MHz</div>
+      <div class="stat-lbl">Peak compact core f<sub>max</sub> on Artix-7 (0 DSPs)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">Linux 7.4</div>
+      <div class="stat-lbl">Booted to live BusyBox <code>#</code> prompt on Nexys A7-100T</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">EM 0x4D48</div>
+      <div class="stat-lbl">Native LLVM/Clang-24 &amp; LLD target + musl userspace</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- WHY NON-RISC-V -->
+  <section id="why" data-aos="fade-up">
+    <div class="slabel">The Core Idea</div>
+    <h2 class="section-title">Why build a non-RISC-V CPU?</h2>
+    <p class="section-lead">
+      A normal CPU decodes instructions like <code>ADD r1, r2, r3</code> and hides the wiring underneath. Mahoraga turns that inside out so hardware stays modular and researchers can plug in or prune units without redesigning an ISA.
+    </p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Move data, not opcodes</h3>
+        <p>
+          In a <strong>Transport Triggered Architecture (TTA)</strong>, there is only one instruction: move a value from source to destination (<code>src -&gt; dst</code>). Dropping data into a unit's trigger port fires the operation. You can add custom functional units or drop unused ones in generics without fighting fixed opcode encodings.
+        </p>
+      </div>
+      <div class="card">
+        <h3>2. Mini-SIMD inside normal registers</h3>
+        <p>
+          With native <strong>SWAR (SIMD Within A Register)</strong>, a single 32-bit or 64-bit register handles multiple 8-bit or 16-bit lanes in parallel—great for pixel blending, bit-manipulation, crypto, and DSP without adding a huge vector engine.
+        </p>
+      </div>
+      <div class="card">
+        <h3>3. One codebase, MCU to Linux</h3>
+        <p>
+          Optional features—privilege rings, MMU (<code>Sv32</code>/<code>Sv39</code>), caches, atomics, branch prediction, and Split/Merge SMT—all default to <code>false</code>. You pay <strong>0 extra LUTs</strong> on small embedded builds, and turn them on when you want Linux.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE OVERVIEW -->
+  <section id="arch" data-aos="fade-up">
+    <div class="slabel">Architecture</div>
+    <h2 class="section-title">Simple Datapath, Strict Boundaries</h2>
+    <p class="section-lead">
+      100% vendor-independent VHDL-2008—zero Xilinx, Altera, Gowin, or ASIC primitives inside the core. Memory stays strictly outside the core boundary behind clean request/response buses.
+    </p>
+    <div class="arch-box">
+<pre>  <span class="dim">External IMEM</span>  ◄──►  [ Bundle Fetch &amp; Decode (64-bit / 128-bit) ]
+                                        │
+                                        ▼
+  ═══════════════════ <span class="hl">Flat Transport Bus Fabric (4 or 8 buses)</span> ═══════════════════
+     │            │              │              │              │            │
+     ▼            ▼              ▼              ▼              ▼            ▼
+  <span class="gd">Split RF</span>    <span class="gr">ALU_SWAR</span>      <span class="gr">SHIFT_PERM</span>      <span class="gr">MUL_DIV</span>          <span class="gr">LSU</span>        <span class="hl">GCU &amp; CSRs</span>
+  RF_A / RF_B  scalar +      PEXT, BEXT,     MUL, MAC,       LD/ST,      PC, REPEAT,
+  2x32xXLEN    8/16b lanes   CLZ, rotate     radix-2 DIV     LR/SC       Traps, BTB,
+  + BOOL_RF                                                   │          MARCH_CFG
+                                                              ▼
+                                                      [ <span class="gd">MMU: Sv32 / Sv39</span> ]
+                                                        L0/L1 TLB walk
+                                                              │
+                                                              ▼
+                                                       <span class="dim">External DMEM</span></pre>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEM -->
+  <section id="stack" data-aos="fade-up">
+    <div class="slabel">Full Vertical Stack</div>
+    <h2 class="section-title">Not just RTL — a working ecosystem</h2>
+    <p class="section-lead">
+      A new ISA is only interesting if you can actually compile C code and boot real software on it. Mahoraga128 spans four public repositories under The Silis Foundation.
+    </p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-meta">VHDL-2008 · SIM · VERIFICATION</div>
+        <h3>mahoraga128</h3>
+        <p>Core RTL, pluggable memory templates, CLINT/PLIC/UART16550A SoC wrappers, fast C simulator, Python assembler, <code>musl</code> overlay, and 1:1 GHDL lockstep verification tests.</p>
+        <a href="https://github.com/The-Silis-Foundation/mahoraga128" target="_blank" rel="noopener" class="card-link">View Repository ↗</a>
+      </div>
+      <div class="card">
+        <div class="card-meta">COMPILER · LINKER · EM_MAHORAGA (0x4D48)</div>
+        <h3>llvm-mahoraga128</h3>
+        <p>Native LLVM/Clang-24 and LLD backend targeting <code>mahoraga64-unknown-linux-musl</code> (plus active 32-bit <code>ILP32</code> bring-up), complete with hazard-safe multi-move TTA packetization.</p>
+        <a href="https://github.com/The-Silis-Foundation/llvm-mahoraga128" target="_blank" rel="noopener" class="card-link">View Repository ↗</a>
+      </div>
+      <div class="card">
+        <div class="card-meta">OPERATING SYSTEM · SV39 MMU</div>
+        <h3>mahoraga128-linux</h3>
+        <p>Native <code>arch/mahoraga</code> port of <strong>Linux 7.4.0-rc7</strong> with <code>Sv39</code> virtual memory, <code>serial8250</code> console, full syscalls, and static <code>musl-1.2.5</code> + <code>BusyBox 1.36.1</code> userspace.</p>
+        <a href="https://github.com/The-Silis-Foundation/mahoraga128-linux" target="_blank" rel="noopener" class="card-link">View Repository ↗</a>
+      </div>
+      <div class="card">
+        <div class="card-meta">TTA CO-DESIGN · BARE-METAL</div>
+        <h3>mahoraga128-openasip</h3>
+        <p>Standalone OpenASIP/TCE bridge generating parameterized ADF/OPP/IDF machine descriptions and OSAL plugins for early TTA exploration and bare-metal C compilation.</p>
+        <a href="https://github.com/The-Silis-Foundation/mahoraga128-openasip" target="_blank" rel="noopener" class="card-link">View Repository ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENCHMARKS & COMPARISONS -->
+  <section id="benchmarks" data-aos="fade-up">
+    <div class="slabel">Measured Numbers</div>
+    <h2 class="section-title">How does it compare to other processors?</h2>
+    <p class="section-lead">
+      Every figure below comes straight from tool runs in the repository (Vivado 2024.1/2024.2 on Artix-7 <code>xc7a100tcsg324-1</code>, GHDL, Verilator, and live <strong>Nexys A7-100T</strong> silicon)—including the areas where established RISC-V cores still win.
+    </p>
+
+    <!-- 1. Scaling Profiles -->
+    <h3 style="font-size:17px;color:var(--silver-bright);margin-bottom:10px;">1. Scaling Range (Vivado 2024.1 OOC, <code>xc7a100tcsg324-1</code>)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Profile</th>
+            <th>Configuration</th>
+            <th>Slice LUTs</th>
+            <th>FFs</th>
+            <th>DSP48E1</th>
+            <th>f<sub>max</sub> (MHz)</th>
+            <th>Power (Tot / Dyn)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>tierA_pico_b64</td>
+            <td>32-bit, 4-bus, 1 ALU, 0 MUL, 64b bundle</td>
+            <td>4,526</td>
+            <td>788</td>
+            <td>0</td>
+            <td class="win">102.99</td>
+            <td>0.098 W / 0.014 W</td>
+          </tr>
+          <tr>
+            <td>Mahoraga v0.5.1</td>
+            <td>32-bit, 8-bus, 2 ALU, 1 MUL, 128b bare core</td>
+            <td>8,012</td>
+            <td>1,554</td>
+            <td>4</td>
+            <td>102.50</td>
+            <td>0.103 W / 0.019 W</td>
+          </tr>
+          <tr>
+            <td>tierB_linux_lat2_b64</td>
+            <td>32-bit, 4-bus, PRIV + Sv32 MMU + Atomic + BP</td>
+            <td>7,613</td>
+            <td>3,069</td>
+            <td>4</td>
+            <td>66.76</td>
+            <td>0.093 W / 0.009 W</td>
+          </tr>
+          <tr>
+            <td>tierC_linux_lat2</td>
+            <td>32-bit, 8-bus, PRIV + Sv32 MMU</td>
+            <td>9,591</td>
+            <td>3,214</td>
+            <td>4</td>
+            <td>76.32</td>
+            <td>0.097 W / 0.013 W</td>
+          </tr>
+          <tr>
+            <td>tierC_smt</td>
+            <td>32-bit, 8-bus, Sv32 + Atomic + BP + SMT</td>
+            <td>10,582</td>
+            <td>3,842</td>
+            <td>4</td>
+            <td>69.53</td>
+            <td>0.096 W / 0.012 W</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>tierB_linux64_sv39</td>
+            <td>64-bit, 4-bus, PRIV + Sv39 MMU + Atomic + BP</td>
+            <td>16,819</td>
+            <td>5,617</td>
+            <td>16</td>
+            <td>61.42</td>
+            <td>0.100 W / 0.017 W</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      <code>G_CACHE_EN=false</code> for OOC core measurements. <code>Mahoraga v0.5.1</code> OOC figure was captured prior to the <code>stall_i</code> pipeline-gating and redirect fix.
+    </p>
+
+    <!-- 2. MCU-Class Silicon Comparison -->
+    <h3 style="font-size:17px;color:var(--silver-bright);margin-bottom:10px;">2. Real Silicon vs. MCU-Class RISC-V (Nexys A7-100T @ 50 MHz, JTAG VIO)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Workload</th>
+            <th>Mahoraga v0.4 (cyc / µs)</th>
+            <th>PicoRV32 (cyc / µs)</th>
+            <th>NEORV32 (cyc / µs)</th>
+            <th>GEMMrv32 (cyc / µs)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>scalar_control</td>
+            <td class="win">992 / 19.84 µs</td>
+            <td>1,639 / 32.78 µs</td>
+            <td>2,673 / 53.46 µs</td>
+            <td>2,673 / 53.46 µs</td>
+          </tr>
+          <tr>
+            <td>bitmanip_wire</td>
+            <td class="win">11,299 / 225.98 µs</td>
+            <td>101,731 / 2,034.62 µs</td>
+            <td>177,103 / 3,542.06 µs</td>
+            <td>177,103 / 3,542.06 µs</td>
+          </tr>
+          <tr>
+            <td>swar_pixel_blend</td>
+            <td class="win">2,322 / 46.44 µs</td>
+            <td>19,653 / 393.06 µs</td>
+            <td>50,099 / 1,001.98 µs</td>
+            <td>50,099 / 1,001.98 µs</td>
+          </tr>
+          <tr>
+            <td>int8_gemm8x8</td>
+            <td>7,662 / 153.24 µs</td>
+            <td>28,175 / 563.50 µs</td>
+            <td>21,411 / 428.22 µs</td>
+            <td class="win">6,622 / 132.44 µs</td>
+          </tr>
+          <tr>
+            <td>fp32_matmul8x8</td>
+            <td class="win">101,052 / 2,021.04 µs</td>
+            <td>225,703 / 4,514.06 µs</td>
+            <td class="muted">DONE=0 (timeout)*</td>
+            <td class="muted">DONE=0 (timeout)*</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      *On shared 50 MHz Nexys A7-100T silicon, Mahoraga v0.4 and PicoRV32 passed 5/5 workloads with exact golden checksums. On dense <code>int8_gemm8x8</code>, GEMMrv32's dedicated 8×8 systolic coprocessor wins. Post-P&amp;R OOC sizes (Vivado 2024.2): Mahoraga v0.4 <code>7,874 LUTs / 85.22 MHz</code>, PicoRV32 <code>1,402 LUTs / 142.90 MHz</code>, NEORV32 <code>1,515 LUTs / 109.17 MHz</code>, GEMMrv32 <code>1,670 LUTs / 114.12 MHz</code>.
+    </p>
+
+    <!-- 3. App-Class Comparison -->
+    <h3 style="font-size:17px;color:var(--silver-bright);margin-bottom:10px;">3. Vs. 32-bit Linux-Class RISC-V Cores (Vivado 2024.1 OOC + Verilator Warm-Cache)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Core</th>
+            <th>LUTs</th>
+            <th>BRAM</th>
+            <th>f<sub>max</sub> (MHz)</th>
+            <th>bitmanip_wire</th>
+            <th>swar_pixel_blend</th>
+            <th>scalar_control</th>
+            <th>fp32_matmul8x8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>Mahoraga v0.5 (C+Intr)</td>
+            <td>7,794</td>
+            <td>0</td>
+            <td>95.18</td>
+            <td class="win">55.66 µs</td>
+            <td class="win">14.53 µs</td>
+            <td>10.26 µs</td>
+            <td>1,360.19 µs</td>
+          </tr>
+          <tr>
+            <td>VexRiscv (GenFull)</td>
+            <td class="win">1,859</td>
+            <td>5.5</td>
+            <td class="win">115.64</td>
+            <td>249.25 µs</td>
+            <td>33.41 µs</td>
+            <td>3.57 µs</td>
+            <td>622.07 µs</td>
+          </tr>
+          <tr>
+            <td>CV32A6 (fpga_linux)</td>
+            <td>18,878</td>
+            <td>40</td>
+            <td>38.22</td>
+            <td>806.28 µs</td>
+            <td>87.96 µs</td>
+            <td>10.99 µs</td>
+            <td>1,753.56 µs</td>
+          </tr>
+          <tr>
+            <td>NaxRiscv (RV32IMA OoO)</td>
+            <td>13,002</td>
+            <td>24</td>
+            <td>99.77</td>
+            <td>206.69 µs</td>
+            <td>20.64 µs</td>
+            <td class="win">2.45 µs</td>
+            <td class="win">399.12 µs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout honest">
+      <h4>Honest Engineering Takeaway</h4>
+      <ul>
+        <li><strong>Where Mahoraga wins:</strong> On bit-manipulation and SWAR pixel blending, <code>Mahoraga v0.5</code> beats <strong>CV32A6 on all 9 workloads</strong> and even beats the 2-wide out-of-order <strong>NaxRiscv</strong> in wall-clock latency (<strong>3.71× faster</strong> on <code>bitmanip_wire</code>, <strong>1.42× faster</strong> on <code>swar_pixel_blend</code>). In RV32I software emulation, the cached direct-threaded build hits <strong>CPI<sub>emu</sub> = 16.21</strong>—faster per guest instruction than NaxRiscv OoO (36.56), CV32A6 (57.91), and VexRiscv (68.26).</li>
+        <li><strong>Where RISC-V wins today:</strong> For plain generic scalar C, <code>VexRiscv GenFull</code> is <strong>4.19× smaller</strong> and <strong>2.2×–2.9× faster</strong> (and already includes MMU + caches), while <code>NaxRiscv</code> OoO leads raw scalar throughput.</li>
+      </ul>
+    </div>
+
+    <!-- 4. Nexys A7-100T Full Linux SoC -->
+    <h3 style="font-size:17px;color:var(--silver-bright);margin-top:28px;margin-bottom:10px;">4. Equal-Cache Full Linux SoCs on Nexys A7-100T (16 KiB I$ + 16 KiB D$, L2 = 0, 128 MiB DDR2)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SoC / Core</th>
+            <th>ISA</th>
+            <th>Clock (MHz)</th>
+            <th>Core+L1$ LUTs</th>
+            <th>Full-SoC LUTs</th>
+            <th>DSP48E1</th>
+            <th>Core+L1$ Dyn Power</th>
+            <th>Silicon Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>Maho64-4B (LAT=2)</td>
+            <td>mahoraga64 (Sv39, SWAR)</td>
+            <td>40.0</td>
+            <td>15,122</td>
+            <td>19,598</td>
+            <td>16</td>
+            <td class="win">0.017 W</td>
+            <td class="win">Linux 7.4 BusyBox # reached</td>
+          </tr>
+          <tr>
+            <td>VexRiscv-SMP 1C</td>
+            <td>rv32i2p0_ma (Sv32)</td>
+            <td>100.0</td>
+            <td>4,536</td>
+            <td>6,121</td>
+            <td>4</td>
+            <td>0.061 W</td>
+            <td>Linux 5.14 · 191.8 FPS*</td>
+          </tr>
+          <tr>
+            <td>VexRiscv-SMP 2C</td>
+            <td>rv32i2p0_ma (Sv32)</td>
+            <td>100.0</td>
+            <td>9,499</td>
+            <td>11,035</td>
+            <td>8</td>
+            <td>0.126 W</td>
+            <td>Linux 5.14 · 387.8 FPS (2T)*</td>
+          </tr>
+          <tr>
+            <td>NaxRiscv-32</td>
+            <td>rv32i2p0_ma 2-Wide OoO</td>
+            <td>71.43</td>
+            <td>15,095**</td>
+            <td>16,926</td>
+            <td>4</td>
+            <td>0.188 W</td>
+            <td>Linux 5.14 · 276.6 FPS*</td>
+          </tr>
+          <tr>
+            <td>Rocket-64</td>
+            <td>rv64gc (Sv39)</td>
+            <td>50.0</td>
+            <td>24,495</td>
+            <td>30,962</td>
+            <td>15</td>
+            <td>0.134 W</td>
+            <td class="muted">Closed timing; no RV64 image</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      *<code>render3d_ascii --duration 10</code> on live silicon (matching GCC 11.2.1 <code>rv32ima_nocsr</code> binaries for RV32 cores). **Core+L1$ LUTs shown for the <code>62.5 MHz</code> build. Xilinx <code>mig_7series_0</code> DDR2 controller dominates full-SoC dynamic power (~0.888 W) on the board.
+    </p>
+  </section>
+
+  <!-- LINUX BOOT PROOF -->
+  <section id="linux" data-aos="fade-up">
+    <div class="slabel">End-to-End Proof</div>
+    <h2 class="section-title">Real Linux 7.4.0-rc7 + BusyBox 1.36.1</h2>
+    <p class="section-lead">
+      Mahoraga64 boots an LLVM-compiled Linux <code>7.4.0-rc7</code> kernel with full <code>Sv39</code> virtual memory and static <code>musl-1.2.5</code> + <code>BusyBox 1.36.1</code> userspace—verified both in the <code>mahoraga64_fast_sim</code> simulator (8-command gate + clean <code>poweroff</code>/<code>reboot</code>) and on real Nexys A7-100T DDR2 silicon.
+    </p>
+
+    <details class="term-details" open>
+      <summary>Verified 8-Command BusyBox v1.36.1 Transcript (<code>mahoraga64_fast_sim</code>)</summary>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span>mahoraga64-linux · ttyS0 · Sv39 MMU</span>
+          <span>EXIT: SYSCON 0x5555 (poweroff)</span>
+        </div>
+<pre>           (o)            ███╗   ███╗ █████╗ ██╗  ██╗ ██████╗ ██████╗  █████╗  ██████╗  █████╗  ██╗██████╗  █████╗
+      (o) .-'-. (o)       ████╗ ████║██╔══██╗██║  ██║██╔═══██╗██╔══██╗██╔══██╗██╔════╝ ██╔══██╗███║╚════██╗██╔══██╗
+        \/  |  \/         ██╔████╔██║███████║███████║██║   ██║██████╔╝███████║██║  ███╗███████║╚██║ █████╔╝╚█████╔╝
+    (o)--[ (O) ]--(o)     ██║╚██╔╝██║██╔══██║██╔══██║██║   ██║██╔══██╗██╔══██║██║   ██║██╔══██║ ██║██╔═══╝ ██╔══██╗
+        /\  |  /\         ██║ ╚═╝ ██║██║  ██║██║  ██║╚██████╔╝██║  ██║██║  ██║╚██████╔╝██║  ██║ ██║███████╗╚█████╔╝██╗
+      (o) '-.-' (o)       ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝ ╚═╝╚══════╝ ╚════╝ ╚═╝
+           (o)            TTA // 128-bit Transport Triggered Architecture · The Silis Foundation
+
+BusyBox v1.36.1 (2026-12-21 04:38:10 IST) built-in shell (ash)
+
+<span class="prompt">#</span> <span class="cmd">uname -a</span>
+Linux (none) 7.4.0-rc7-mahoraga64 #82 Mon Dec 21 14:10:27 IST 2026 mahoraga
+<span class="prompt">#</span> <span class="cmd">cat /proc/cpuinfo</span>
+processor	: 0
+isa		: mahoraga64-tta-swar
+mmu		: sv39
+march_cfg0	: 00340841
+march_cfg1	: 01043111
+march_cfg2	: 03000042
+march_cfg3	: 00000070
+<span class="prompt">#</span> <span class="cmd">echo "MAHORAGA64_BUSYBOX_PIPE_OK" | grep MAHORAGA64</span>
+MAHORAGA64_BUSYBOX_PIPE_OK
+<span class="prompt">#</span> <span class="cmd">free</span>
+              total        used        free      shared  buff/cache   available
+Mem:          33160        2468       26664        3740        4028       25744
+Swap:             0           0           0
+<span class="prompt">#</span> <span class="cmd">poweroff -f</span>
+reboot: Power off not available: System halted instead
+mahoraga: System halt
+<span class="dim">[mahoraga64_fast_sim] SYSCON poweroff requested (0x5555)</span></pre>
+      </div>
+    </details>
+  </section>
+
+  <!-- STATUS & ROADMAP -->
+  <section id="status" data-aos="fade-up">
+    <div class="slabel">What's Done vs. Next</div>
+    <h2 class="section-title">Current Status</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="color:var(--accent-green-dim);">Working Today</h3>
+        <ul style="padding-left:18px;font-size:13.5px;color:var(--text-muted);line-height:1.75;margin-top:8px;">
+          <li>100% vendor-independent VHDL-2008 core &amp; SoC wrappers</li>
+          <li>Native LLVM/Clang-24 + LLD backend (<code>EM_MAHORAGA 0x4D48</code>)</li>
+          <li>Hazard-free multi-move TTA packetization across 8 archfiles (8/8 GHDL PASS)</li>
+          <li>Linux <code>7.4.0-rc7</code> + BusyBox <code>1.36.1</code> booted on real Nexys A7-100T DDR2 silicon</li>
+          <li>1:1 GHDL ↔ fast-sim lockstep verification</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--accent-gold);">In Progress</h3>
+        <ul style="padding-left:18px;font-size:13.5px;color:var(--text-muted);line-height:1.75;margin-top:8px;">
+          <li>Interactive UART RX &amp; live <code>render3d_ascii</code> / <code>swar_bench</code> silicon captures on <code>Maho64-4B</code></li>
+          <li>Finishing 32-bit <code>ILP32</code> (<code>mahoraga32</code>) optimization levels (<code>-O1..-O3</code>)</li>
+          <li>Split/Merge SMT parallel Linux scheduling</li>
+          <li>Expanding the 128 MiB userspace stack (<code>Lua</code>, <code>tcc</code>, <code>htop</code>, SD-card rootfs)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div style="margin-bottom: 10px;">
+    <a href="index.html">Jerome Antony Robin</a> · Lead Developer · <a href="silis.html">Silis IDE</a>
+  </div>
+  <div>
+    Developed and maintained under <a href="https://github.com/The-Silis-Foundation" target="_blank" rel="noopener">The Silis Foundation</a> · Licensed under Apache-2.0.
+  </div>
+</footer>
+
+<script>
+  AOS.init({ duration: 550, once: true });
+</script>
+
+</body>
+</html>

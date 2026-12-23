@@ -46,6 +46,11 @@
       "url": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/",
       "sameAs": [
         "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/silis.html",
+        "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html",
+        "https://github.com/The-Silis-Foundation/mahoraga128",
+        "https://github.com/The-Silis-Foundation/llvm-mahoraga128",
+        "https://github.com/The-Silis-Foundation/mahoraga128-linux",
+        "https://github.com/The-Silis-Foundation/mahoraga128-openasip",
         "https://github.com/The-Silis-Foundation/silis",
         "https://github.com/The-Silis-Foundation/silis-cs-edition",
         "https://github.com/The-Silis-Foundation/GEMMrv32",
@@ -66,6 +71,9 @@
       ],
       "knowsAbout": [
         "Silis ASIC IDE",
+        "Mahoraga128 TTA-SWAR Processor",
+        "Custom Non-RISC-V ISA",
+        "LLVM Compiler Backends",
         "GEMMrv32 RISC-V Coprocessor",
         "PulseGEMM Matrix Multiplier",
         "DOOM on GEMMrv32",
@@ -103,6 +111,18 @@
         "@id": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/#person"
       },
       "url": "https://github.com/The-Silis-Foundation/silis-cs-edition"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://github.com/The-Silis-Foundation/mahoraga128",
+      "name": "Mahoraga128",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux / Bare-metal / FPGA",
+      "description": "Custom vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processor with native SWAR, its own LLVM/Clang-24 backend, and native Linux 7.4 support.",
+      "author": {
+        "@id": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/#person"
+      },
+      "url": "https://github.com/The-Silis-Foundation/mahoraga128"
     },
     {
       "@type": "SoftwareApplication",
@@ -914,6 +934,43 @@ footer {
             <span class="stag">VS Code Extension</span>
             <span class="stag">Codespaces</span>
             <span class="stag">Webviews</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard" data-aos="fade-up" data-aos-delay="45">
+        <div class="pcard-top">
+          <div class="pcard-title-row">
+            <span class="pcard-title">Mahoraga128 (Non-RISC-V CPU)</span>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <a href="mahoraga128.html" class="pcard-link" style="color:var(--silver-bright);border-color:var(--border-light);background:var(--bg-secondary);">Overview &amp; Benchmarks ↗</a>
+              <a href="https://github.com/The-Silis-Foundation/mahoraga128" target="_blank" rel="noopener" class="pcard-link">GitHub ↗</a>
+            </div>
+          </div>
+          <p class="pcard-desc">
+            A from-scratch, non-RISC-V processor family built on Transport Triggered Architecture (TTA) with mini-SIMD inside regular registers. Scales from a tiny 4.5k-LUT microcontroller to a 64-bit CPU running Linux 7.4 on real FPGA silicon—with its own LLVM/Clang compiler.
+          </p>
+          <details class="pcard-expand">
+            <summary class="pcard-summary">Why it's different &amp; full stack</summary>
+            <div class="pcard-full-desc">
+              Instead of hardcoding fixed RISC instructions, software moves data directly between pluggable functional units over a flat bus. Built as a complete vertical stack under The Silis Foundation:
+              <ul>
+                <li><strong>Custom Hardware</strong>: 100% vendor-independent VHDL-2008 RTL scaling from 4,526 LUTs (102.99 MHz, 0 DSP) up to a 64-bit <code>Sv39</code> Linux core.</li>
+                <li><strong>Own Compiler &amp; OS</strong>: Native <code>llvm-mahoraga128</code> (Clang-24 + LLD) backend compiling <code>mahoraga128-linux</code> (Linux 7.4.0-rc7 + musl + BusyBox 1.36.1).</li>
+                <li><strong>Benchmarked Honestly</strong>: Compared directly against PicoRV32, NEORV32, GEMMrv32, VexRiscv, CV32A6, NaxRiscv, and Rocket-64 on Artix-7 silicon.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div>
+          <div class="pcard-metric">
+            Custom TTA-SWAR ISA · Own LLVM/Clang-24 Backend · Linux 7.4 on FPGA
+          </div>
+          <div class="pcard-tags">
+            <span class="stag">VHDL-2008</span>
+            <span class="stag">Custom ISA</span>
+            <span class="stag">LLVM</span>
+            <span class="stag">Linux 7.4</span>
           </div>
         </div>
       </div>
