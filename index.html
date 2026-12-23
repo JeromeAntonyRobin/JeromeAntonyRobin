@@ -118,7 +118,7 @@
       "name": "Mahoraga128",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux / Bare-metal / FPGA",
-      "description": "Custom vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processor with native SWAR, its own LLVM/Clang-24 backend, and native Linux 7.4 support.",
+      "description": "Non-RISC-V family of parameterized, vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processors with native SWAR execution, an LLVM/Clang-24 backend, and native Linux capabilities.",
       "author": {
         "@id": "https://jeromeantonyrobin.github.io/JeromeAntonyRobin/#person"
       },
@@ -941,19 +941,19 @@ footer {
       <div class="pcard" data-aos="fade-up" data-aos-delay="45">
         <div class="pcard-top">
           <div class="pcard-title-row">
-            <span class="pcard-title">Mahoraga128 (TTA-SWAR Processor)</span>
+            <span class="pcard-title">Mahoraga128 (Non-RISC-V Processor Family)</span>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
               <a href="mahoraga128.html" class="pcard-link" style="color:var(--silver-bright);border-color:var(--border-light);background:var(--bg-secondary);">Architecture &amp; Benchmarks ↗</a>
               <a href="https://github.com/The-Silis-Foundation/mahoraga128" target="_blank" rel="noopener" class="pcard-link">GitHub ↗</a>
             </div>
           </div>
           <p class="pcard-desc">
-            Parameterized, vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processor with native SWAR execution. Scales from a 32-bit embedded core (4,526 LUTs) to a 64-bit Sv39 Linux-capable CPU with an LLVM/Clang-24 backend.
+            Independent, non-RISC-V family of Transport Triggered Architecture (TTA) processors with native SWAR execution and native Linux capabilities. Scales from a 32-bit embedded core (4,526 LUTs) to a 64-bit Sv39 Linux-capable CPU compiled with its own LLVM/Clang-24 backend.
           </p>
           <details class="pcard-expand">
             <summary class="pcard-summary">Architecture &amp; Software Stack</summary>
             <div class="pcard-full-desc">
-              Developed under The Silis Foundation as an experimental non-RISC-V architecture with a complete hardware and software toolchain:
+              Developed under The Silis Foundation as an independent non-RISC-V processor family with native Linux support and a complete hardware/software toolchain:
               <ul>
                 <li><strong>Hardware Core</strong>: Vendor-independent VHDL-2008 RTL exposing coarse-grained functional units over a parameterized 4-bus or 8-bus transport fabric.</li>
                 <li><strong>Compiler &amp; Operating System</strong>: Native LLVM/Clang-24 and LLD backend (<code>EM_MAHORAGA 0x4D48</code>) compiling Linux <code>7.4.0-rc7</code> with static <code>musl-1.2.5</code> and <code>BusyBox 1.36.1</code>.</li>

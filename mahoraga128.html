@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Jerome Antony Robin">
-<meta name="description" content="Mahoraga128 is a parameterized, vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processor with native SWAR, an LLVM/Clang-24 backend, and a Linux 7.4 port, developed under The Silis Foundation.">
-<title>Mahoraga128 | TTA-SWAR Processor Architecture</title>
+<meta name="description" content="Mahoraga128 is a non-RISC-V family of parameterized, vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processors with native SWAR, an LLVM/Clang-24 backend, and native Linux capabilities.">
+<title>Mahoraga128 | Non-RISC-V TTA-SWAR Processor Family</title>
 <link rel="canonical" href="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html">
 
 <!-- OpenGraph -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="Mahoraga128 | TTA-SWAR Processor Architecture">
-<meta property="og:description" content="Parameterized VHDL-2008 Transport Triggered Architecture processor with native SWAR, LLVM/Clang-24 backend, and Linux 7.4 port. Evaluated on Artix-7 alongside PicoRV32, NEORV32, VexRiscv, CV32A6, NaxRiscv, and Rocket-64.">
+<meta property="og:title" content="Mahoraga128 | Non-RISC-V TTA-SWAR Processor Family">
+<meta property="og:description" content="Non-RISC-V family of VHDL-2008 Transport Triggered Architecture processors with native SWAR, LLVM/Clang-24 backend, and native Linux 7.4 capabilities.">
 <meta property="og:url" content="https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html">
 
 <!-- Structured Semantic Data -->
@@ -22,7 +22,7 @@
   "name": "Mahoraga128",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Linux / Bare-metal / FPGA",
-  "description": "Vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processor family with native SWAR, its own LLVM/Clang-24 backend (EM_MAHORAGA 0x4D48), and native Linux 7.4.0-rc7 + BusyBox 1.36.1 port.",
+  "description": "Non-RISC-V family of vendor-independent VHDL-2008 Transport Triggered Architecture (TTA) processors with native SWAR, an LLVM/Clang-24 backend (EM_MAHORAGA 0x4D48), and native Linux 7.4.0-rc7 + BusyBox 1.36.1 capabilities.",
   "author": {
     "@type": "Person",
     "name": "Jerome Antony Robin",
@@ -380,16 +380,16 @@ footer a:hover { color: var(--silver-bright); }
   </div>
 
   <div class="hero-badge-row">
-    <span class="badge green">TTA-SWAR Architecture</span>
+    <span class="badge green">Non-RISC-V Processor Family</span>
     <span class="badge cyan">Vendor-Independent VHDL-2008</span>
-    <span class="badge gold">Linux 7.4.0-rc7 + BusyBox 1.36.1</span>
+    <span class="badge gold">Native Linux 7.4.0-rc7 + BusyBox 1.36.1</span>
     <span class="badge">Apache-2.0</span>
   </div>
 
   <h1>Mahoraga128</h1>
-  <p class="hero-sub">Scalable Transport Triggered Architecture processor with native SWAR, LLVM/Clang-24 backend, and Linux 7.4 port.</p>
+  <p class="hero-sub">Non-RISC-V family of scalable TTA-SWAR processors with native Linux capabilities.</p>
   <p class="hero-desc">
-    Mahoraga128 is a vendor-independent VHDL-2008 processor family implementing a <strong>Transport Triggered Architecture (TTA)</strong> with native <strong>SWAR (SIMD Within A Register)</strong> execution. Rather than encoding operations through a conventional RISC decoder, software schedules explicit data transfers between coarse-grained functional units over a parameterized transport bus. The same RTL scales from a 32-bit embedded microcontroller (<strong>4,526 LUTs</strong>) to a 64-bit <strong>Sv39 Linux-capable processor</strong> verified on Xilinx Artix-7 FPGA hardware.
+    Mahoraga128 is an independent, non-RISC-V <strong>family of processors</strong> written in vendor-independent VHDL-2008, implementing a <strong>Transport Triggered Architecture (TTA)</strong> with native <strong>SWAR (SIMD Within A Register)</strong> execution. Rather than encoding operations through a conventional RISC decoder, software schedules explicit data transfers between coarse-grained functional units over a parameterized transport bus. A single configurable RTL codebase spans 32-bit embedded microcontrollers (<strong>4,526 LUTs</strong>) through 64-bit <strong>Sv39 processors with native Linux capabilities</strong>, verified on Xilinx Artix-7 FPGA hardware.
   </p>
 
   <div class="hero-cta">
