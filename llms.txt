@@ -1,0 +1,23 @@
+# Jerome Antony Robin — The Silis Foundation
+
+> Independent open-hardware research and EDA tooling by Jerome Antony Robin, Lead Developer & Digital Design Researcher at The Silis Foundation.
+
+## Portfolio Pages
+- [Portfolio Home](https://jeromeantonyrobin.github.io/JeromeAntonyRobin/): Overview of open-source silicon, FPGA, ASIC, and systems projects.
+- [Mahoraga128 Architecture & Benchmarks](https://jeromeantonyrobin.github.io/JeromeAntonyRobin/mahoraga128.html): Dedicated technical page for the non-RISC-V Mahoraga128 TTA-SWAR processor family, ecosystem, Artix-7 benchmarks, and Linux 7.4 bring-up.
+- [Silis RTL-to-GDSII IDE](https://jeromeantonyrobin.github.io/JeromeAntonyRobin/silis.html): Dedicated overview and chronicle of the Silis ASIC design suite.
+- [Resume](https://jeromeantonyrobin.github.io/JeromeAntonyRobin/resume.html): Systems, silicon, and edge AI resume.
+
+## Mahoraga128 Processor Family (Non-RISC-V TTA-SWAR)
+- [The-Silis-Foundation/mahoraga128](https://github.com/The-Silis-Foundation/mahoraga128): Vendor-independent VHDL-2008 Transport Triggered Architecture (TTA-SWAR) CPU & SoC family with Sv32/Sv39 MMU, Split/Merge SMT, fast C simulator, and GHDL lockstep verification.
+- [The-Silis-Foundation/llvm-mahoraga128](https://github.com/The-Silis-Foundation/llvm-mahoraga128): Native LLVM/Clang-24 and LLD compiler backend targeting `mahoraga64-unknown-linux-musl` (`EM_MAHORAGA 0x4D48`).
+- [The-Silis-Foundation/mahoraga128-linux](https://github.com/The-Silis-Foundation/mahoraga128-linux): Native `arch/mahoraga` Linux 7.4.0-rc7 kernel port with Sv39 MMU, serial8250 console, and static musl/BusyBox support.
+- [The-Silis-Foundation/mahoraga128-openasip](https://github.com/The-Silis-Foundation/mahoraga128-openasip): Bare-metal OpenASIP/TCE compiler bridge, ADF/OPP/IDF machine descriptions, and OSAL definitions.
+- [JeromeAntonyRobin/mahoraga128-nexys](https://github.com/JeromeAntonyRobin/mahoraga128-nexys): Digilent Nexys A7-100T (Artix-7, 128 MiB DDR2) Linux SoC integration with split L1 caches and UART loader.
+
+## Other Key Repositories
+- [The-Silis-Foundation/silis](https://github.com/The-Silis-Foundation/silis): Open-source RTL-to-GDSII ASIC design IDE, CLI, and Python SDK.
+- [The-Silis-Foundation/silis-cs-edition](https://github.com/The-Silis-Foundation/silis-cs-edition): VS Code Web / GitHub Codespaces edition of Silis.
+- [The-Silis-Foundation/GEMMrv32](https://github.com/The-Silis-Foundation/GEMMrv32): Hardware-accelerated RV32IM SoC extending NEORV32 with an 8x8 systolic GEMM coprocessor.
+- [The-Silis-Foundation/PulseGEMM](https://github.com/The-Silis-Foundation/PulseGEMM): Vendor-independent 16x16 INT8 systolic GEMM accelerator IP with 64-bit AXI4-DMA.
+- [JeromeAntonyRobin/DOOM-on-GEMMrv32](https://github.com/JeromeAntonyRobin/DOOM-on-GEMMrv32): Bare-metal DOOM port offloading 3D geometry transforms to the GEMMrv32 systolic array.
